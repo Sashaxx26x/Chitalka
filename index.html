@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Читалка со стилями — Аккаунт</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= ЭКРАН АВТОРИЗАЦИИ ================= -->
+<div id="authScreen" class="auth-screen">
+  <h1>🎭 Читалка</h1>
+  <p class="sub">Войди или создай аккаунт, чтобы сохранять тексты и настройки</p>
+
+  <div class="auth-tabs">
+    <button class="auth-tab active" data-tab="login">Вход</button>
+    <button class="auth-tab" data-tab="register">Регистрация</button>
+  </div>
+
+  <!-- ВХОД -->
+  <div class="auth-panel active" id="panel-login">
+    <div class="auth-field" id="loginIdentField">
+      <label for="loginIdent">Почта или ник</label>
+      <input type="text" id="loginIdent" autocomplete="username" placeholder="you@example.com или ваш ник">
+      <div class="error-inline" id="loginIdentError">Введите почту или ник</div>
+    </div>
+    <div class="auth-field" id="loginPassField">
+      <label for="loginPass">Пароль</label>
+      <input type="password" id="loginPass" autocomplete="current-password" placeholder="Ваш пароль">
+      <div class="error-inline" id="loginPassError">Введите пароль</div>
+    </div>
+    <button class="auth-btn" id="loginBtn">Войти</button>
+    <button class="auth-link" id="forgotLink">Забыли пароль?</button>
+    <div class="auth-msg" id="loginMsg"></div>
+  </div>
+
+  <!-- РЕГИСТРАЦИЯ -->
+  <div class="auth-panel" id="panel-register">
+    <div class="auth-field" id="regEmailField">
+      <label for="regEmail">Почта</label>
+      <input type="email" id="regEmail" autocomplete="email" placeholder="you@example.com">
+      <div class="error-inline" id="regEmailError">Введите корректную почту</div>
+    </div>
+    <div class="auth-field" id="regNickField">
+      <label for="regNick">Ник</label>
+      <input type="text" id="regNick" autocomplete="username" placeholder="например: solar_ray">
+      <div class="hint-inline">3–20 символов, буквы, цифры, _ и -</div>
+      <div class="error-inline" id="regNickError">Ник занят или неверного формата</div>
+    </div>
+    <div class="auth-field" id="regPassField">
+      <label for="regPass">Пароль</label>
+      <input type="password" id="regPass" autocomplete="new-password" placeholder="Минимум 6 символов">
+      <div class="error-inline" id="regPassError">Пароль должен быть не короче 6 символов</div>
+    </div>
+    <div class="auth-field" id="regPass2Field">
+      <label for="regPass2">Пароль ещё раз</label>
+      <input type="password" id="regPass2" autocomplete="new-password" placeholder="Повторите пароль">
+      <div class="error-inline" id="regPass2Error">Пароли не совпадают</div>
+    </div>
+    <div class="auth-field" id="regWordField">
+      <label for="regWord">Защитное слово</label>
+      <input type="text" id="regWord" placeholder="Например: берёза">
+      <div class="hint-inline">Нужно для восстановления пароля. Запомни его!</div>
+      <div class="error-inline" id="regWordError">Защитное слово не короче 2 символов</div>
+    </div>
+    <button class="auth-btn" id="registerBtn">Создать аккаунт</button>
+    <div class="auth-msg" id="registerMsg"></div>
+  </div>
+</div>
+
+<!-- ================= ОСНОВНОЙ ЭКРАН ================= -->
+<div id="appScreen" class="container">
+
+  <div class="user-bar">
+    <div class="user-avatar" id="userAvatar">?</div>
+    <div class="user-info">
+      <div class="nick" id="userNick">—</div>
+      <div class="email" id="userEmail">—</div>
+    </div>
+    <button class="logout-btn" id="logoutBtn">Выйти</button>
+  </div>
+
+  <div class="topbar">
+    <h1>🎭 Читалка со стилями + свой голос</h1>
+    <div class="theme-switch" id="themeSwitch">
+      <button data-theme="light" title="Светлая">☀</button>
+      <button data-theme="dark" title="Тёмная">🌙</button>
+      <button data-theme="auto" title="Авто">🖥</button>
+    </div>
+  </div>
+
+  <textarea id="text" placeholder="Вставь или напиши любой текст здесь..."></textarea>
+
+  <div class="reader" id="reader"></div>
+
+  <div class="styles" id="styles">
+    <button class="style-btn active" data-style="song">🎵 Певучий</button>
+    <button class="style-btn" data-style="poem">📜 Стихотворный</button>
+    <button class="style-btn" data-style="talk">💬 Разговорный</button>
+  </div>
+
+  <details class="settings" id="settings">
+    <summary>Настройки голоса</summary>
+    <div class="field">
+      <label for="voice">Голос</label>
+      <select id="voice"></select>
+    </div>
+    <div class="field">
+      <label for="rate">Скорость <span id="rateVal">1.00</span></label>
+      <input type="range" id="rate" min="0.5" max="1.8" step="0.05" value="1">
+    </div>
+    <div class="field">
+      <label for="pitch">Тон <span id="pitchVal">1.00</span></label>
+      <input type="range" id="pitch" min="0.5" max="2" step="0.05" value="1">
+    </div>
+    <div class="field">
+      <label for="volume">Громкость <span id="volVal">1.00</span></label>
+      <input type="range" id="volume" min="0" max="1" step="0.05" value="1">
+    </div>
+  </details>
+
+  <div class="actions">
+    <button class="btn btn-main" id="play">▶ Озвучить</button>
+    <button class="btn btn-pause" id="pause" disabled>⏸ Пауза</button>
+    <button class="btn btn-ghost" id="reset">↺ Сброс</button>
+  </div>
+
+  <div class="sub-actions">
+    <button class="btn-small" id="downloadTxt">⬇ Скачать текст (.txt)</button>
+    <button class="btn-small" id="exportBtn">💾 Экспорт настроек</button>
+    <button class="btn-small" id="importBtn">📥 Импорт настроек</button>
+    <input type="file" id="importFile" accept="application/json" hidden>
+  </div>
+
+  <div class="voice-card">
+    <h3>🎙 Записать свой голос</h3>
+    <p>
+      Нажми «Начать запись» и скажи несколько слов. Запись сохранится в браузере —
+      потом её можно будет использовать для озвучки текста своим голосом.
+    </p>
+    <div class="actions" style="margin-top: 0;">
+      <button class="btn btn-voice" id="startRec">🎙 Начать запись</button>
+      <button class="btn btn-ghost" id="stopRec" disabled>⏹ Стоп</button>
+    </div>
+    <div class="rec-indicator" id="recIndicator">
+      <span class="rec-dot"></span>
+      <span id="recIndicatorText">Идёт запись...</span>
+    </div>
+    <div class="voice-list" id="voiceList">
+      <div style="font-size: 13px; color: var(--text-faint); text-align: center; padding: 8px;">
+        Пока нет записей. Запиши свой голос — он появится здесь.
+      </div>
+    </div>
+  </div>
+
+  <div class="own-voice-panel">
+    <h3>🗣 Озвучить текст своим голосом</h3>
+    <p>
+      Выбери запись своего голоса и нажми «Озвучить своим голосом». Текст будет прочитан
+      твоими записанными фразами с настройкой темпа и тона.
+    </p>
+    <div class="field">
+      <label for="ownVoiceSel">Запись голоса</label>
+      <select id="ownVoiceSel"></select>
+    </div>
+    <div class="actions" style="margin-top: 0;">
+      <button class="btn btn-main" id="playOwnVoice">🗣 Озвучить своим голосом</button>
+      <button class="btn btn-ghost" id="stopOwnVoice" disabled>⏹ Стоп</button>
+    </div>
+  </div>
+
+  <div class="status" id="status"></div>
+  <div class="hint">
+    Горячие клавиши: <kbd>Space</kbd> — пуск/пауза, <kbd>Esc</kbd> — стоп.
+    Всё сохраняется автоматически.
+  </div>
+</div>
+
+<!-- ================= МОДАЛЬНОЕ ОКНО ================= -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h3 id="modalTitle">Подтверждение</h3>
+    <p id="modalText">Введите код</p>
+    <div class="demo-code" id="modalDemoCode" style="display:none;"></div>
+    <input type="text" id="modalInput" placeholder="Введите значение">
+    <div class="actions">
+      <button class="btn-cancel" id="modalCancel">Отмена</button>
+      <button class="btn-ok" id="modalOk">Подтвердить</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
